@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Mark Attendance</h2>
+        <form action="/mark-attendance" method="POST">
+            <label>Date:</label>
+            <input type="text" name="date" value="<%= today %>" readonly>
+
+            <% students.forEach(student => { %>
+                <div class="student">
+                    <span><%= student.name %> (<%= student.roll %>)</span>
+                    <select name="status_<%= student._id %>">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                    <input type="text" name="remarks_<%= student._id %>" placeholder="Remarks">
+                </div>
+            <% }) %>
+
+            <button type="submit">Submit Attendance</button>
+        </form>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>
